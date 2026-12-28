@@ -1,0 +1,29 @@
+---
+import Demo from './Demo.astro';
+import { site } from '../data/site';
+---
+
+<section class="overflow-hidden rounded-br-[7rem] bg-beak lg:rounded-br-[18rem]">
+	<div
+		class="mx-auto grid max-w-6xl gap-12 px-5 pt-8 pb-20 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16 lg:pt-10 lg:pb-24"
+	>
+		<div>
+			<h1 class="text-[2.75rem] leading-[1.02] font-extrabold tracking-tight sm:text-6xl lg:text-7xl">
+				You close at eight. Your website keeps taking orders.
+			</h1>
+			<p class="mt-6 max-w-lg text-xl leading-relaxed">
+				We build websites, chatbots and agents for clinics, bakeries, salons, home businesses and many more.
+			</p>
+			<div class="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+				<a
+					class="rounded-full bg-forest px-7 py-3.5 font-semibold text-white hover:bg-forest/90"
+					href={site.whatsappUrl}>Message us on WhatsApp</a
+				>
+				<a class="font-semibold underline decoration-2 underline-offset-4 hover:decoration-4" href="#services"
+					>See what we build</a
+				>
+			</div>
+		</div>
+		<Demo />
+	</div>
+</section>

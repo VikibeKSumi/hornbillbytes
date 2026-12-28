@@ -1,0 +1,15 @@
+---
+import Mark from './Mark.astro';
+import { site } from '../data/site';
+
+interface Props {
+	beak?: string;
+}
+
+const { beak = '#ffffff' } = Astro.props;
+---
+
+<span class="inline-flex items-center gap-2.5 font-display text-xl font-bold">
+	<Mark beak={beak} class="h-9 w-auto" />
+	{site.name}
+</span>

@@ -1,0 +1,118 @@
+---
+import { examples } from '../data/examples';
+---
+
+<div data-demo class="min-w-0">
+	<div role="tablist" aria-label="Example by type of business" class="flex flex-wrap gap-2">
+		{
+			examples.map((example, i) => (
+				<button
+					type="button"
+					role="tab"
+					id={`tab-${example.id}`}
+					aria-controls={`panel-${example.id}`}
+					aria-selected={i === 0 ? 'true' : 'false'}
+					tabindex={i === 0 ? 0 : -1}
+					class="cursor-pointer rounded-full border-2 border-forest px-4 py-1.5 text-base font-semibold hover:bg-white/50 aria-selected:bg-forest aria-selected:text-white"
+				>
+					{example.label}
+				</button>
+			))
+		}
+	</div>
+
+	<div class="mt-5 grid">
+		{
+			examples.map((example, i) => (
+				<div
+					role="tabpanel"
+					id={`panel-${example.id}`}
+					aria-labelledby={`tab-${example.id}`}
+					data-active={i === 0 ? '' : undefined}
+					class="panel col-start-1 row-start-1 flex flex-col"
+				>
+					<div class="flex-1 rounded-3xl rounded-br-[5rem] bg-white p-5 pb-16 sm:p-7 sm:pb-16">
+						<p class="text-base text-moss">Example chat, 9:40 pm</p>
+						<ol class="mt-4 flex flex-col gap-3 text-base leading-snug sm:text-[1.0625rem]">
+							{example.chat.map((message, step) => (
+								<li
+									style={`--step: ${step}`}
+									class:list={[
+										'step max-w-[85%] px-4 py-2.5',
+										message.from === 'customer'
+											? 'self-end rounded-2xl rounded-br-sm bg-leaf'
+											: 'self-start rounded-2xl rounded-bl-sm bg-forest text-white',
+									]}
+								>
+									<span class="sr-only">{message.from === 'customer' ? 'Customer: ' : 'Chatbot: '}</span>
+									{message.text}
+								</li>
+							))}
+						</ol>
+					</div>
+					<div
+						style={`--step: ${example.chat.length}`}
+						class="step -mt-10 ml-5 w-64 max-w-[80%] self-start rounded-2xl bg-flame px-5 py-4 text-base leading-snug text-white sm:ml-7"
+					>
+						<p>On your phone</p>
+						<p class="mt-1 font-display text-xl font-bold">{example.result.title}</p>
+						{example.result.lines.map((line) => (
+							<p>{line}</p>
+						))}
+					</div>
+				</div>
+			))
+		}
+	</div>
+</div>
+
+<style>
+	.panel:not([data-active]) {
+		visibility: hidden;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.panel[data-active] .step {
+			animation: arrive 0.35s ease-out both;
+			animation-delay: calc(var(--step) * 0.55s + 0.2s);
+		}
+	}
+
+	@keyframes arrive {
+		from {
+			opacity: 0;
+			transform: translateY(8px);
+		}
+	}
+</style>
+
+<script>
+	for (const demo of document.querySelectorAll('[data-demo]')) {
+		const tabs = [...demo.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+		const panels = [...demo.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+
+		const select = (index: number) => {
+			tabs.forEach((tab, i) => {
+				tab.setAttribute('aria-selected', String(i === index));
+				tab.tabIndex = i === index ? 0 : -1;
+			});
+			panels.forEach((panel, i) => panel.toggleAttribute('data-active', i === index));
+		};
+
+		tabs.forEach((tab, i) => {
+			tab.addEventListener('click', () => select(i));
+			tab.addEventListener('keydown', (event) => {
+				const target = {
+					ArrowRight: (i + 1) % tabs.length,
+					ArrowLeft: (i - 1 + tabs.length) % tabs.length,
+					Home: 0,
+					End: tabs.length - 1,
+				}[event.key];
+				if (target === undefined) return;
+				event.preventDefault();
+				select(target);
+				tabs[target].focus();
+			});
+		});
+	}
+</script>

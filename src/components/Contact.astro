@@ -1,0 +1,28 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="contact">
+	<div class="rounded-tl-[7rem] bg-forest text-white lg:rounded-tl-[18rem]">
+		<div class="mx-auto max-w-6xl px-5 pt-28 pb-20 sm:px-8 lg:pt-36 lg:pb-28">
+			<div class="lg:ml-[33%]">
+				<h2 class="text-4xl leading-tight font-extrabold tracking-tight sm:text-6xl">
+					What do you spend all day replying to?
+				</h2>
+				<p class="mt-6 max-w-lg text-xl leading-relaxed">
+					Send us that, and a line about your business. We’ll tell you what we would build first.
+				</p>
+				<div class="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+					<a
+						class="rounded-full bg-beak px-7 py-3.5 font-semibold text-forest hover:bg-white"
+						href={site.whatsappUrl}>Message us on WhatsApp</a
+					>
+					<a
+						class="font-semibold underline decoration-2 underline-offset-4 hover:decoration-4"
+						href={`mailto:${site.email}`}>{site.email}</a
+					>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

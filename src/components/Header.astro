@@ -1,0 +1,16 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../data/site';
+---
+
+<header class="bg-beak">
+	<div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-5 sm:px-8">
+		<a class="flex" href="/" aria-label={`${site.name} home`}><Logo /></a>
+		<nav aria-label="Main" class="flex items-center gap-8 text-base font-medium">
+			<a class="hidden underline-offset-4 hover:underline md:inline" href="#services">What we build</a>
+			<a class="hidden underline-offset-4 hover:underline md:inline" href="#process">How it works</a>
+			<a class="hidden underline-offset-4 hover:underline md:inline" href="#about">About</a>
+			<a class="underline-offset-4 hover:underline" href="#contact">Contact</a>
+		</nav>
+	</div>
+</header>

@@ -1,0 +1,15 @@
+---
+interface Props {
+	beak: string;
+	class?: string;
+}
+
+const { beak, class: className } = Astro.props;
+---
+
+<svg viewBox="0 0 48 44" class={className} aria-hidden="true">
+	<path d="M10 15C13 3 31 1 38 15C31 12 24 13 18 18Z" fill="#cf4017"></path>
+	<path d="M18 15C34 11 46 22 47 41C39 31 30 30 18 33Z" fill={beak}></path>
+	<circle cx="14" cy="25" r="13" fill="currentColor"></circle>
+	<circle cx="17" cy="22" r="3" fill={beak}></circle>
+</svg>

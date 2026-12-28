@@ -1,0 +1,36 @@
+@import 'tailwindcss';
+
+@theme {
+	--color-beak: #ffc629;
+	--color-forest: #0f3d2e;
+	--color-moss: #3f5d51;
+	--color-leaf: #dfeee1;
+	--color-flame: #cf4017;
+
+	--font-display: 'Gabarito Variable', system-ui, sans-serif;
+	--font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+}
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+	}
+	body {
+		@apply bg-white font-sans text-lg leading-relaxed text-forest antialiased;
+	}
+	h1,
+	h2,
+	h3 {
+		@apply font-display text-balance;
+	}
+	:focus-visible {
+		outline: 3px solid currentColor;
+		outline-offset: 3px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
