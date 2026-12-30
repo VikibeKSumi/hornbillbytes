@@ -9,6 +9,7 @@ export const site = {
 	title: 'Hornbill Bytes: websites, chatbots and agents for small businesses',
 	description:
 		'We build websites, chatbots and agents for clinics, bakeries, salons and home businesses.',
+	salonDemoUrl: 'https://salon-service.hornbillbytes.workers.dev',
 	email,
 	whatsappUrl: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(firstMessage)}`,
 };
