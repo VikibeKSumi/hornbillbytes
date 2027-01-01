@@ -1,6 +1,6 @@
 // Replace both contact values before the site goes live.
 const whatsappNumber = '917629998601'; // country code + number, digits only
-const email = 'hornbillbyteshelp@gmail.com';
+const email = 'hello@hornbillbytes.com';
 
 const firstMessage = 'Hi Hornbill Bytes, I run a ';
 
